@@ -1,0 +1,59 @@
+Date : 23/10/26
+
+Demande :
+Étudier le renouvellement des 40 postes informatiques de l’entreprise fictive MÉCAFLUX, située à Roanne, et proposer une solution adaptée aux métiers, dans la limite de 70 000 € HT d’investissement. L’étude devait aussi prendre en compte la mobilité des commerciaux, une interruption de l’atelier limitée à une demi-journée, la protection des données, la gestion par deux techniciens et le coût total des solutions sur cinq ans.
+
+Symptôme observé :
+Le parc existant comprenait 40 postes sous Windows 10. Les utilisateurs avaient des besoins différents : 12 personnes en administration, 8 commerciaux et membres de l’ADV, 6 personnes au bureau d’études, ainsi que 14 postes d’atelier partagés par 42 opérateurs. Une solution unique risquait de ne pas répondre à tous ces usages.
+Les principaux points à résoudre étaient de fournir des postes mobiles aux commerciaux, du matériel adapté à la conception au bureau d’études et des postes robustes pour l’atelier, tout en respectant le plafond d’investissement et les contraintes de continuité de service.
+
+Mesure de départ :
+Les besoins retenus par profil étaient :
+- Administration : 12 postes bureautiques, Core i5, 16 Go de RAM, SSD de 512 Go et écran de 24 pouces.
+- Commerciaux et ADV : 8 portables pour travailler en déplacement, avec 16 Go de RAM et SSD de 512 Go. Le besoin initial mentionnait un Core i7.
+- Bureau d’études : 6 stations de travail, Core i7, 32 Go de RAM, SSD de 1 To, carte graphique professionnelle et deux écrans de 27 pouces par utilisateur.
+- Atelier : 14 postes fixes industriels adaptés à l’environnement, utilisés par 42 opérateurs.
+Le plafond d’investissement était de 70 000 € HT. Les calculs devaient intégrer cinq ans d’utilisation, l’électricité, les garanties, le déploiement, le support, les remplacements possibles et la fin de vie du matériel.
+
+Testé / écarté, et pourquoi :
+J’ai construit et comparé quatre scénarios à partir des catalogues fournisseurs et des annexes du sujet.
+
+Scénario A : postes principalement fixes, avec des stations adaptées aux métiers.
+Il respecte le budget, avec 62 948 € HT d’investissement et un TCO de 89 710,40 € HT sur cinq ans. Je ne l’ai pas retenu, car les postes fixes ne répondaient pas au besoin de mobilité des commerciaux.
+
+Scénario B : portables pour les utilisateurs de bureau et postes fixes à l’atelier.
+Il répond mieux au besoin de mobilité, mais son investissement de 81 548 € HT dépasse le plafond. Son TCO calculé était de 115 420,20 € HT.
+
+Scénario C : clients légers et bureaux virtualisés.
+Il prévoyait notamment deux serveurs hôtes, deux cartes GPU, du stockage centralisé, des licences d’accès et des licences de partage GPU pour les six personnes du bureau d’études. Le calcul prenait en compte 68 licences d’accès. Le scénario dépasse le budget, dépend davantage des serveurs et du réseau, et demande plus de compétences d’administration. La mobilité hors site n’y est pas directement satisfaite. Son investissement calculé était de 97 168 € HT et son TCO de 160 639,60 € HT.
+
+Scénario D : solution mixte adaptée aux métiers.
+Je l’ai retenu comme recommandation : il respecte le plafond d’investissement et prévoit des portables pour les commerciaux. Pour réduire le coût, j’ai remplacé le portable NM-LP-14M, à 1 240 € HT l’unité, par le NM-LP-14B, à 890 € HT l’unité. Pour huit portables, cela représente 2 800 € HT d’économie à l’achat. L’extension de garantie passant de 170 € à 150 € par portable, l’économie supplémentaire est de 160 € HT, soit 2 960 € HT au total. Le Core i5 du modèle choisi reste à valider avec les logiciels réellement utilisés par les commerciaux.
+Les scénarios ont été comparés selon les contraintes obligatoires avant d’utiliser la grille pondérée : A ne répond pas à la mobilité ; B et C dépassent le budget ; D respecte le budget et prévoit des portables pour les commerciaux. Le planning de remplacement des postes de l’atelier dans la limite d’une demi-journée reste à confirmer.
+
+Pour le TCO, j’ai pris en compte l’investissement, le fonctionnement sur cinq ans et la fin de vie. Les hypothèses du sujet incluaient un prix d’électricité de 0,20 € HT/kWh, 1 800 heures annuelles pour les postes de bureau, 3 600 heures pour l’atelier et 8 760 heures pour les serveurs. Le calcul prévoyait aussi 1,5 heure de déploiement par poste à 40 € HT de l’heure, 3 heures de support par poste et par an pendant cinq ans, ainsi qu’un remplacement annuel des portables estimé à 5 % de leur coût d’achat. La valeur de reprise était déduite du coût de fin de vie.
+
+Les scénarios ont ensuite été évalués avec une grille pondérée : adéquation aux profils (25 %), sécurité des données (20 %), continuité de service (20 %), TCO sur cinq ans (15 %), respect du budget (10 %), facilité d’exploitation (7 %) et environnement (3 %). Les notes finales étaient A : 4,22/5 ; B : 4,03/5 ; C : 2,79/5 ; D : 4,43/5. La note ne remplaçait pas le contrôle des contraintes obligatoires.
+
+Protégé avant d’agir :
+Il s’agissait d’une étude et d’une recommandation, pas d’un déploiement matériel rapporté. La note de décision prévoyait, en cas de réalisation, de préparer les postes à l’avance et de remplacer le matériel de l’atelier progressivement, si possible pendant la fermeture d’août.
+Pour les portables, la mesure de sécurité proposée était d’activer BitLocker et de conserver les clés de récupération de manière sécurisée. Aucune sauvegarde ou manipulation du parc réel n’est décrite dans le document.
+
+Outils (nom + version) :
+Microsoft Excel, catalogues fournisseurs, annexes du sujet et ChatGPT utilisé comme aide à la rédaction et aux calculs. Versions des logiciels non précisées.
+Dans Excel, j’ai renseigné les références fournisseurs, les désignations, quantités, prix unitaires, extensions de garantie, consommations électriques et valeurs de reprise. J’ai utilisé notamment SOMME, SOMME.SI, SOMME.SI.ENS, SI et SOMMEPROD.
+
+Mesure d’arrivée, et depuis quand ça tient :
+La recommandation finale était le scénario D :
+- Investissement initial estimé : 67 188 € HT.
+- TCO estimé sur cinq ans : 95 396 € HT.
+- Marge sous le plafond de 70 000 € : 2 812 € HT.
+- Note pondérée : 4,43/5, devant A (4,22/5), B (4,03/5) et C (2,79/5).
+
+Le scénario D prévoyait 12 mini-PC BD-PC-210 pour l’administration, 8 portables NM-LP-14B pour les commerciaux, 6 stations de travail BD-WS-510 pour le bureau d’études et 14 postes industriels BD-IN-710 pour l’atelier. Il incluait également les accessoires nécessaires, dont des stations d’accueil NM-DK-C pour les commerciaux.
+La note au directeur présentait aussi les risques et les mesures proposées : préparer les postes et planifier leur remplacement pour limiter l’interruption de l’atelier ; activer BitLocker et protéger les clés de récupération contre la perte ou le vol des portables ; vérifier que le Core i5 choisi convient aux logiciels des commerciaux.
+
+Il s’agit de résultats prévisionnels de l’étude. Le document ne rapporte pas l’achat ni le déploiement effectif du matériel ; aucune durée de fonctionnement réelle ne peut donc être renseignée. L’étape 6 était indiquée comme non réalisée, car les consignes correspondantes n’avaient pas été transmises.
+
+Ce que je ferais autrement :
+Je définirais d’abord les besoins par métier, puis je vérifierais les contraintes éliminatoires avant de construire les paniers de matériel. Je relierais dès le départ les données sources et les formules Excel, puis je testerais les résultats avec quelques calculs manuels et des cellules de contrôle avant de comparer les scénarios. Je validerais aussi auprès des utilisateurs que le Core i5 du portable commercial convient à leurs logiciels, et je confirmerais le planning de remplacement des postes de l’atelier avant de finaliser la recommandation.
