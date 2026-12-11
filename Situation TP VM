@@ -1,0 +1,48 @@
+Date : 11/12/26
+
+Demande :
+Réaliser le TP de création d’une maquette Hyper-V locale pour tester un serveur Ubuntu et un poste Windows 11, sans intervenir sur un environnement de production. 
+
+Symptôme observé :
+Lors de l’activation d’Hyper-V, PowerShell indiquait Online=True et RestartNeeded=False, mais un redémarrage manuel était nécessaire pour poursuivre.
+Le premier ISO Windows sélectionné ne lançait pas l’installation attendue : démarrage PXE puis erreur BCD 0xC000014C.
+La connexion à Ubuntu était refusée : le nom utilisé ne correspondait pas au compte réellement créé et le mot de passe initial était incertain.
+Pour ajouter un bureau graphique à Ubuntu, l’espace disponible sur la racine était limité.
+
+Mesure de départ :
+Hôte ASUS_VAL sous Windows 11, avec 32 Go de RAM ; 13,3 Go étaient disponibles lors d’une vérification.
+La VM Ubuntu MCX-LNX01 était prévue en génération 2, avec 4 Go de mémoire, un VHDX de 25 Go et le Default Switch.
+La VM Windows MCX-W11-01 était prévue en génération 2, avec 4 Go de mémoire, 2 processeurs virtuels, un VHDX de 64 Go et le Default Switch.
+Avant l’agrandissement, la racine Ubuntu faisait environ 10,97 Gio, avec 5,4 Go disponibles.
+
+Testé / écarté, et pourquoi :
+Après le redémarrage manuel de l’hôte, le Gestionnaire Hyper-V a permis de créer et démarrer les VM.
+Ubuntu Server 24.04.5 a été installé sur MCX-LNX01. Les vérifications hostnamectl, ip -br a et systemd-detect-virt, le ping vers ubuntu.com et la connexion SSH ont été déclarés réussis.
+Le compte Ubuntu réel a été identifié comme « etdiiant », au lieu de « etudiant ». Les tentatives avec le nom supposé ont donc échoué. Le mot de passe a été réinitialisé depuis le shell de récupération via GRUB ; le message « password updated successfully » a confirmé l’opération.
+Pour Windows, le mauvais ISO a été remplacé par le bon ISO Windows 11 ; l’installation a ensuite atteint le Bureau.
+Les contrôles TPM, Secure Boot, réseau et accès Internet de Windows 11 ont été déclarés bons.
+Le volume logique Ubuntu a été agrandi avec lvextend -r -l +100%FREE /dev/ubuntu-vg/ubuntu-lv. Le redimensionnement du système de fichiers a été confirmé.
+Les avertissements clavier GRUB et workqueue ont été rencontrés ; le compte rendu indique qu’ils n’ont pas empêché la récupération ni le démarrage.
+
+Protégé avant d’agir :
+Les VM formaient une maquette locale de test, distincte de la production. Le compte rendu ne précise pas si une sauvegarde ou un point de contrôle a été créé avant la réinitialisation du compte ou l’agrandissement du volume.
+Les mots de passe ne sont pas consignés ici.
+
+Outils (nom + version) :
+Hyper-V Manager et PowerShell — versions non précisées.
+Ubuntu Server 24.04.5 LTS ; OpenSSH ; GRUB.
+Commandes et outils utilisés : hostnamectl, ip -br a, systemd-detect-virt, ping, SSH, passwd, lvextend et resize2fs.
+Windows 11 ; versions précises de l’ISO et des outils non précisées.
+Le paquet ubuntu-desktop-minimal a été déclaré installé.
+
+Mesure d’arrivée, et depuis quand ça tient :
+MCX-LNX01 a démarré sous Hyper-V en génération 2 avec 4 096 Mo affectés. Ubuntu était accessible en SSH. L’adresse relevée à un moment donné était 172.30.124.157/20 ; elle peut changer après un redémarrage de l’hôte.
+MCX-W11-01 a été installée et ses contrôles TPM, Secure Boot, réseau et accès Internet ont été déclarés réussis.
+Après agrandissement, la racine Ubuntu faisait environ 21,95 Gio ; le redimensionnement a été confirmé.
+La création des points de contrôle a été déclarée faite, mais le test de restauration et son chronométrage ne sont pas confirmés.
+L’installation du bureau graphique a été déclarée terminée, mais son affichage après redémarrage reste à confirmer.
+La durée pendant laquelle les résultats sont restés stables n’est pas précisée.
+
+Ce que je ferais autrement :
+Vérifier le bon ISO Windows avant de démarrer l’installation, confirmer le nom exact du compte Ubuntu avant les premiers essais de connexion, et noter dès le début les mesures et les preuves de chaque étape. Je vérifierais aussi l’espace disponible avant d’ajouter le bureau, puis je documenterais le résultat après redémarrage et le test de restauration.
+À personnaliser selon ce que tu ferais réellement autrement.
